@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { playClick, playSuccess, isMuted, toggleMuted } from "@/lib/sound";
 import { toast } from "sonner";
+import { DishRecommendations } from "@/components/site/DishRecommendations";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -161,6 +162,8 @@ function MenuPage() {
           <h1 className="font-poster text-2xl sm:text-4xl md:text-5xl mb-3">منيو أنوار المدينة</h1>
           <div className="gold-divider w-32 sm:w-40 mx-auto mt-4 sm:mt-5" />
         </div>
+
+        <DishRecommendations />
 
         {/* Sticky compact filter bar */}
         <div className="sticky top-20 sm:top-24 z-30 -mx-4 px-4 sm:-mx-5 sm:px-5 md:mx-0 md:px-0 mb-6 sm:mb-10">

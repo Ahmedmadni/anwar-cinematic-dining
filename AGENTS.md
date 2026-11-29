@@ -1,1 +1,4 @@
 Reading preferences are stored per browser and applied as validated HTML data attributes before hydration, so visitor display choices persist across pages without a server or initial flash.
+Menu metadata lives in an image-free canonical catalog shared by rendering and recommendations, so AI receives the same dishes and prices visitors see.
+Dietary recommendations use a server-only AI Gateway SDK stream and validate returned IDs against ingredient-based exclusions; incomplete descriptions must never become allergen-safety guarantees.
+Visitor dietary inputs remain ephemeral and are not saved by the app, avoiding unnecessary retention of sensitive preferences.

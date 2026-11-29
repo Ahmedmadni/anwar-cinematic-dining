@@ -15,68 +15,30 @@ import rozBelaban from "@/assets/dishes/roz-belaban.jpg?w=800&quality=75&format=
 import kunafaMango from "@/assets/dishes/kunafa-mango.jpg?w=800&quality=75&format=webp";
 import karak from "@/assets/dishes/karak.jpg?w=800&quality=75&format=webp";
 
-export type Dish = {
-  id: string;
-  name: string;
-  desc: string;
-  price: number;
-  img: string;
-  tag?: string;
+import { MENU_CATALOG, type MenuDish } from "./menu-catalog";
+
+export type Dish = MenuDish & { img: string };
+export type Category = { id: string; label: string; tagline: string; dishes: Dish[] };
+const images: Record<string, string> = {
+  g1: mixedGrill,
+  g2: kebabHala,
+  g3: lambRibs,
+  g4: grilledChicken,
+  t1: okraTagine,
+  t2: lesanAsfour,
+  t3: chickenFreekeh,
+  t4: lambVegetable,
+  k1: koshary,
+  k2: kosharyLiver,
+  k3: molokhiaRabbit,
+  k4: foulTaameya,
+  d1: omAli,
+  d2: rozBelaban,
+  d3: kunafaMango,
+  d4: karak,
 };
-
-export type Category = {
-  id: string;
-  label: string;
-  tagline: string;
-  dishes: Dish[];
-};
-
-export const CATEGORIES: Category[] = [
-  {
-    id: "grills",
-    label: "المشويات على الفحم",
-    tagline: "نار هادئة · توابل بلدي · لحوم طازجة",
-    dishes: [
-      { id: "g1", name: "مشاوي مشكلة فاخرة", desc: "كباب لحم بلدي · كفتة · ريش · فراخ مشوية", price: 480, img: mixedGrill, tag: "الأكثر طلباً" },
-      { id: "g2", name: "كباب حلة بلدي", desc: "لحم بقري مفروم بالتوابل المصرية الأصلية", price: 285, img: kebabHala },
-      { id: "g3", name: "ريش ضأن مشوية", desc: "ريش ضأن صغير متبلة بزيت الزيتون والروزماري", price: 395, img: lambRibs, tag: "موصى به" },
-      { id: "g4", name: "فراخ مشوية بالليمون", desc: "نصف فرخة بلدي متبلة بالليمون والثوم", price: 175, img: grilledChicken },
-    ],
-  },
-  {
-    id: "tagines",
-    label: "الطواجن البلدي",
-    tagline: "تطبخ على نار هادئة في الفخار",
-    dishes: [
-      { id: "t1", name: "طاجن بامية باللحمة", desc: "بامية بلدي مع لحم ضأن في صلصة الطماطم", price: 185, img: okraTagine, tag: "بيتي" },
-      { id: "t2", name: "طاجن لسان عصفور", desc: "لسان عصفور بشوربة فراخ غنية", price: 145, img: lesanAsfour },
-      { id: "t3", name: "طاجن فراخ بالفريك", desc: "فراخ بلدي مع فريك على البخار", price: 195, img: chickenFreekeh },
-      { id: "t4", name: "طاجن خضار بالموزة", desc: "موزة ضأن مع خضار موسم في الفخار", price: 220, img: lambVegetable },
-    ],
-  },
-  {
-    id: "koshary",
-    label: "الكشري والمأكولات الشعبية",
-    tagline: "وصفات الجدّات بنكهة المدينة",
-    dishes: [
-      { id: "k1", name: "كشري المدينة", desc: "أرز · مكرونة · عدس · حمص · بصل مقرمش", price: 65, img: koshary, tag: "تقليدي" },
-      { id: "k2", name: "كشري بالكبدة", desc: "كشري المدينة مع كبدة إسكندراني حارة", price: 110, img: kosharyLiver },
-      { id: "k3", name: "ملوخية بالأرانب", desc: "ملوخية ناعمة مع أرانب مشوية وأرز معمر", price: 230, img: molokhiaRabbit },
-      { id: "k4", name: "فول وطعمية صعيدي", desc: "فول مدمس بزيت الكتان · طعمية بلدي", price: 55, img: foulTaameya },
-    ],
-  },
-  {
-    id: "desserts",
-    label: "الحلويات والمشروبات",
-    tagline: "لمسة شرقية تختم التجربة",
-    dishes: [
-      { id: "d1", name: "أم علي بالمكسرات", desc: "ساخنة بفستق ولوز وقشطة طازجة", price: 95, img: omAli, tag: "حلو" },
-      { id: "d2", name: "أرز بلبن صعيدي", desc: "أرز بلبن بقرفة وقشطة بلدي", price: 65, img: rozBelaban },
-      { id: "d3", name: "كنافة بالمانجو", desc: "كنافة ناعمة بقشطة ومانجو صعيدي", price: 110, img: kunafaMango },
-      { id: "d4", name: "كرك المدينة", desc: "شاي كرك بالهيل والزعفران", price: 35, img: karak },
-    ],
-  },
-];
-
+export const CATEGORIES: Category[] = MENU_CATALOG.map((category) => ({
+  ...category, dishes: category.dishes.map((dish) => ({ ...dish, img: images[dish.id] })),
+}));
 export const ALL_DISHES = CATEGORIES.flatMap((c) => c.dishes);
 export const findDish = (id: string) => ALL_DISHES.find((d) => d.id === id);
