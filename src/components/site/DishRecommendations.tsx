@@ -10,6 +10,7 @@ import { findDish } from "@/lib/menu-data";
 import { usePrefs } from "@/lib/preferences";
 import { useCart } from "@/lib/cart";
 import { toast } from "sonner";
+import { ingredientReferences, allergenAdviceUrl } from "@/lib/ingredient-references";
 
 export function DishRecommendations() {
   const { lang } = usePrefs();
@@ -83,6 +84,14 @@ export function DishRecommendations() {
           </Button>
         </div>
       </form>
+      <details className="mt-4 text-sm text-muted-foreground">
+        <summary className="cursor-pointer">{ar ? "مصادر المكونات وحدود الاقتراحات" : "Ingredient sources and suggestion limits"}</summary>
+        <p className="mt-3 leading-relaxed">{ar ? "لم نعثر على قائمة حساسية منشورة ومعتمدة لأنوار المدينة. المصادر التالية تصف وصفات عامة فقط؛ قد تختلف مكونات المطعم وطريقة التحضير." : "No published, verified Anwar Al Madina allergen list was found. These sources describe general recipes only; restaurant ingredients and preparation may differ."}</p>
+        <ul className="mt-2 space-y-2">
+          {ingredientReferences.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noopener noreferrer" className="underline text-primary">{reference.label[lang]}</a></li>)}
+          <li><a href={allergenAdviceUrl} target="_blank" rel="noopener noreferrer" className="underline text-primary">{ar ? "إرشادات السؤال عن المكونات والتلامس أثناء التحضير" : "Guidance on checking ingredients and cross-contact"}</a></li>
+        </ul>
+      </details>
       <div aria-live="polite" aria-busy={loading}>
         {error && <p role="alert" className="mt-5 text-destructive text-sm leading-relaxed">{error}</p>}
         {result && (

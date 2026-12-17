@@ -75,7 +75,7 @@ export function HeroVideo() {
         <motion.img
           key={idx}
           src={backdrops[idx]}
-          alt="أنوار المدينة"
+          alt={["مشويات مصرية على الفحم", "لحوم مشوية وتوابل مصرية", "مائدة من الأطباق المصرية", "حلويات شرقية"][idx] + " — أنوار المدينة"}
           loading={idx === 0 ? "eager" : "lazy"}
           decoding="async"
           fetchPriority={idx === 0 ? "high" : "low"}

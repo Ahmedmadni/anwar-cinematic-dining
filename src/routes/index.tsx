@@ -12,15 +12,17 @@ import { ArrowLeft, Star } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "أنوار المدينة | تجربة طعام مصرية سينمائية — مغاغة" },
+      { title: "أنوار المدينة | مطعم مصري في مغاغة، المنيا" },
       {
         name: "description",
         content: "مطعم أنوار المدينة في مغاغة، المنيا. مشويات على الفحم، طواجن بلدي، كشري أصلي وحلويات شرقية.",
       },
-      { property: "og:title", content: "أنوار المدينة | الطعم المصري بصياغة سينمائية" },
-      { property: "og:description", content: "احجز طاولتك أو اطلب توصيل خلال ٣٠ دقيقة." },
+      { property: "og:title", content: "أنوار المدينة | مطعم مصري في مغاغة، المنيا" },
+      { property: "og:description", content: "مطعم أنوار المدينة في مغاغة، المنيا. مشويات على الفحم، طواجن بلدي، كشري أصلي وحلويات شرقية." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "أنوار المدينة | مطعم مصري في مغاغة، المنيا" },
+      { name: "twitter:description", content: "مطعم أنوار المدينة في مغاغة، المنيا. مشويات على الفحم، طواجن بلدي، كشري أصلي وحلويات شرقية." },
     ],
   }),
   component: Home,
