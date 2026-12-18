@@ -62,7 +62,7 @@ function Home() {
                   className="group block relative overflow-hidden rounded-3xl bg-card border border-border hover:border-[var(--gold)]/60 transition-all"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden">
-                    <img src={c.dishes[0].img} alt={c.label} className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
+                    <img src={c.dishes[0].img} alt={c.label} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.07_0.01_40)] via-transparent to-transparent" />
                   </div>
                   <div className="absolute bottom-0 inset-x-0 p-3 sm:p-5">
@@ -103,6 +103,7 @@ function Home() {
                       src={d.img}
                       alt={d.name}
                       loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
                     />
                     {d.tag && (

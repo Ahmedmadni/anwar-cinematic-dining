@@ -7,7 +7,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-10">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3 mb-5">
-            <img src={logo} alt="" width={1024} height={1024} loading="lazy" className="h-16 w-16 shrink-0 object-contain" />
+            <img src={logo} alt="" width={1024} height={1024} loading="lazy" decoding="async" className="h-16 w-16 shrink-0 object-contain" />
             <div>
               <div className="font-display text-2xl text-gold">أنوار المدينة</div>
               <div className="text-[10px] tracking-[0.3em] text-muted-foreground">شركة المدني العالمية للاستثمار</div>

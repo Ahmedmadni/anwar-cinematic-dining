@@ -410,7 +410,7 @@ function MenuPage() {
                               className="group relative overflow-hidden rounded-2xl bg-card border border-border hover:border-[var(--gold)]/60 hover:shadow-gold transition-all cursor-pointer text-right"
                             >
                               <motion.div layoutId={`dish-img-${d.id}`} className="relative aspect-[16/10] sm:aspect-[5/4] overflow-hidden">
-                                <img src={d.img} alt={d.name} loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                <img src={d.img} alt={d.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.07_0.01_40)] via-transparent to-transparent" />
                                 {d.tag && (
                                   <span className="absolute top-3 right-3 px-3 py-1 rounded-full glass-strong text-[10px] tracking-widest text-[var(--gold)]">{d.tag}</span>

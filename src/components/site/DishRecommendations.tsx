@@ -106,7 +106,7 @@ export function DishRecommendations() {
                 const dish = findDish(suggestion.dishId);
                 if (!dish) return null;
                 return <article key={dish.id} className="rounded-lg overflow-hidden border border-border bg-card">
-                  <img src={dish.img} alt={dish.name} className="w-full aspect-[16/9] object-cover" loading="lazy" />
+                  <img src={dish.img} alt={dish.name} className="w-full aspect-[16/9] object-cover" loading="lazy" decoding="async" />
                   <div className="p-4">
                     <h4 className="font-display text-lg mb-2">{dish.name}</h4>
                     <p className="text-sm text-muted-foreground leading-relaxed mb-4">{suggestion.reason}</p>
