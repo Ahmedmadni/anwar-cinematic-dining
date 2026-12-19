@@ -37,7 +37,7 @@ export function Nav() {
     >
       <div className="mx-auto max-w-7xl px-4 md:px-6 mt-3">
         <div className="glass-strong rounded-2xl px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
-          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-h-11 min-w-0 shrink">
             <img src={logo} alt="" width={1024} height={1024} className="h-10 w-10 sm:h-12 sm:w-12 shrink-0 object-contain" />
             <div className="leading-tight min-w-0">
               <div className="font-poster text-base sm:text-xl text-gold truncate">أنوار المدينة</div>
@@ -79,7 +79,7 @@ export function Nav() {
             </button>
             <Link
               to="/cart"
-              className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-xl glass flex items-center justify-center hover:border-[var(--gold)]/60 transition"
+              className="relative h-11 w-11 rounded-xl glass flex items-center justify-center hover:border-[var(--gold)]/60 transition"
               aria-label={t("nav.cart")}
             >
               <ShoppingBag className="h-4 w-4 sm:h-5 sm:w-5 text-[var(--gold)]" />
@@ -91,14 +91,16 @@ export function Nav() {
             </Link>
             <Link
               to="/reservation"
-              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold text-sm shadow-gold hover:scale-[1.03] transition-transform"
+              className="hidden md:inline-flex min-h-11 items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold text-sm shadow-gold hover:scale-[1.03] transition-transform"
             >
               {t("nav.order")}
             </Link>
             <button
               onClick={() => setOpen((v) => !v)}
-              className="lg:hidden h-10 w-10 sm:h-11 sm:w-11 rounded-xl glass flex items-center justify-center"
+              className="lg:hidden h-11 w-11 rounded-xl glass flex items-center justify-center"
               aria-label="القائمة"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
             >
               {open ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <MenuIcon className="h-4 w-4 sm:h-5 sm:w-5" />}
             </button>
@@ -107,6 +109,7 @@ export function Nav() {
 
         {open && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className="lg:hidden mt-2 glass-strong rounded-2xl p-3 flex flex-col"
@@ -124,14 +127,14 @@ export function Nav() {
               </Link>
             ))}
             <div className="grid grid-cols-3 gap-2 mt-2 pt-3 border-t border-[var(--gold)]/15 sm:hidden">
-              <button onClick={toggleLang} className="glass rounded-xl py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
+              <button onClick={toggleLang} aria-label={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"} className="glass rounded-xl min-h-11 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
                 <Languages className="h-4 w-4 text-[var(--gold)]" /> {lang === "ar" ? "EN" : "ع"}
               </button>
-              <button onClick={toggleTheme} className="glass rounded-xl py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
+              <button onClick={toggleTheme} aria-label={lang === "ar" ? (theme === "dark" ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي") : (theme === "dark" ? "Switch to light mode" : "Switch to dark mode")} className="glass rounded-xl min-h-11 py-2.5 text-xs font-bold flex items-center justify-center gap-1.5">
                 {theme === "dark" ? <Sun className="h-4 w-4 text-[var(--gold)]" /> : <Moon className="h-4 w-4 text-[var(--gold)]" />}
                 {theme === "dark" ? "فاتح" : "داكن"}
               </button>
-              <Link to="/reservation" onClick={() => setOpen(false)} className="bg-gradient-gold text-[oklch(0.1_0.012_40)] rounded-xl py-2.5 text-xs font-bold flex items-center justify-center">
+              <Link to="/reservation" onClick={() => setOpen(false)} className="bg-gradient-gold text-[oklch(0.1_0.012_40)] rounded-xl min-h-11 py-2.5 text-xs font-bold flex items-center justify-center">
                 {t("nav.order")}
               </Link>
             </div>
