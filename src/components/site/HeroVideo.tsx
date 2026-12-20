@@ -67,6 +67,8 @@ export function HeroVideo() {
         src={heroLqip}
         alt=""
         aria-hidden="true"
+        width={48}
+        height={27}
         className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl"
       />
 
@@ -78,6 +80,8 @@ export function HeroVideo() {
           alt={["مشويات مصرية على الفحم", "لحوم مشوية وتوابل مصرية", "مائدة من الأطباق المصرية", "حلويات شرقية"][idx] + " — أنوار المدينة"}
           loading={idx === 0 ? "eager" : "lazy"}
           decoding="async"
+          width={idx === 0 ? 1920 : 1536}
+          height={idx === 0 ? 1080 : 1024}
           fetchPriority={idx === 0 ? "high" : "low"}
           onLoad={() => setHeroReady(true)}
           initial={{ opacity: 0, scale: 1.08 }}
