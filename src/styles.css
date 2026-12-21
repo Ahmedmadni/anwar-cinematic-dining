@@ -377,6 +377,16 @@ html[data-theme="light"] .cinematic-hero .glass-strong .text-\[var\(--gold\)\] {
   color: oklch(0.88 0.12 84);
 }
 
+/* Respect the visitor's motion preference without changing the default design. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Root scaling enlarges rem-based page typography and spacing together. */
 html[data-text-size="large"] { font-size: 112.5%; }
 html[data-text-size="larger"] { font-size: 125%; }
