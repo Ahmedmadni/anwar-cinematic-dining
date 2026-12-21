@@ -134,10 +134,18 @@ function RootComponent() {
       <PreferencesProvider>
         <CartProvider>
           <div className="relative min-h-screen bg-background text-foreground">
+            <a
+              href="#main-content"
+              className="fixed top-3 start-4 z-[100] -translate-y-24 rounded-xl bg-gradient-gold px-5 py-3 text-sm font-bold text-[var(--on-gold)] shadow-gold transition-transform focus-visible:translate-y-0"
+            >
+              تخطَّ إلى المحتوى الرئيسي
+            </a>
             <Nav />
             <ScrollProgress />
 
-            <Outlet />
+            <div id="main-content" tabIndex={-1}>
+              <Outlet />
+            </div>
             <Footer />
             <FloatingContacts />
             <Assistant />
