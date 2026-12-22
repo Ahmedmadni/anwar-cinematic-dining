@@ -25,7 +25,15 @@ function AboutPage() {
         </div>
 
         <div className="relative aspect-[16/9] rounded-3xl overflow-hidden mb-12 shadow-cinematic">
-          <img src={hero} alt="أنوار المدينة" className="absolute inset-0 w-full h-full object-cover ken-burns" />
+          <img
+            src={hero}
+            alt="أنوار المدينة"
+            width={1920}
+            height={1080}
+            decoding="async"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover ken-burns"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.07_0.01_40)] via-transparent to-transparent" />
         </div>
 
