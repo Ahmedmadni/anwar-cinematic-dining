@@ -45,7 +45,7 @@ export function Nav() {
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav aria-label={lang === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden lg:flex items-center gap-7">
             {links.map((l) => (
               <Link
                 key={l.to}
@@ -108,8 +108,9 @@ export function Nav() {
         </div>
 
         {open && (
-          <motion.div
+          <motion.nav
             id="mobile-navigation"
+            aria-label={lang === "ar" ? "التنقل الرئيسي" : "Main navigation"}
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className="lg:hidden mt-2 glass-strong rounded-2xl p-3 flex flex-col"
@@ -138,7 +139,7 @@ export function Nav() {
                 {t("nav.order")}
               </Link>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </div>
     </motion.header>
