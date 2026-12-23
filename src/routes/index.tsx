@@ -9,6 +9,8 @@ const SIGNATURE = ["g1", "t1", "k1", "d1"]
 
 import { ArrowLeft, Star } from "lucide-react";
 
+const HOME_URL = "https://anwar-cinematic-dining.lovable.app";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -20,10 +22,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "أنوار المدينة | مطعم مصري في مغاغة، المنيا" },
       { property: "og:description", content: "مطعم أنوار المدينة في مغاغة، المنيا. مشويات على الفحم، طواجن بلدي، كشري أصلي وحلويات شرقية." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: HOME_URL },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "أنوار المدينة | مطعم مصري في مغاغة، المنيا" },
       { name: "twitter:description", content: "مطعم أنوار المدينة في مغاغة، المنيا. مشويات على الفحم، طواجن بلدي، كشري أصلي وحلويات شرقية." },
     ],
+    links: [{ rel: "canonical", href: HOME_URL }],
   }),
   component: Home,
 });
