@@ -74,7 +74,11 @@ export function Assistant() {
                   <div className="text-[10px] text-muted-foreground">online · AI</div>
                 </div>
               </div>
-              <button onClick={() => setOpen(false)} className="h-8 w-8 rounded-lg glass flex items-center justify-center">
+              <button
+                onClick={() => setOpen(false)}
+                aria-label={lang === "ar" ? "إغلاق المساعد" : "Close assistant"}
+                className="h-8 w-8 rounded-lg glass flex items-center justify-center"
+              >
                 <X className="h-4 w-4" />
               </button>
             </div>
