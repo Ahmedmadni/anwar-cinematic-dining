@@ -79,7 +79,7 @@ function CartPage() {
                   key={r.id}
                   className="glass-strong rounded-2xl p-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 sm:gap-4"
                 >
-                  <img src={r.dish!.img} alt={r.dish!.name} className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl object-cover shrink-0" />
+                  <img src={r.dish!.img} alt={r.dish!.name} decoding="async" className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl object-cover shrink-0" />
                   <div className="min-w-0">
                     <div className="font-display text-base sm:text-lg truncate">{r.dish!.name}</div>
                     <div className="text-xs text-muted-foreground">{r.dish!.price} ج.م</div>

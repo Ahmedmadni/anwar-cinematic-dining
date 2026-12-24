@@ -175,10 +175,10 @@ export function HeroVideo() {
 
         {/* Decorative side dishes (desktop) */}
         <div className="hidden xl:block absolute right-8 top-1/3 w-56 aspect-[3/4] rounded-3xl overflow-hidden shadow-cinematic rotate-3 border border-[var(--gold)]/30">
-          <img src={dish1} className="w-full h-full object-cover ken-burns" alt="مشاوي" />
+          <img src={dish1} decoding="async" className="w-full h-full object-cover ken-burns" alt="مشاوي" />
         </div>
         <div className="hidden xl:block absolute left-8 bottom-24 w-44 aspect-[3/4] rounded-3xl overflow-hidden shadow-cinematic -rotate-3 border border-[var(--gold)]/30">
-          <img src={dish2} className="w-full h-full object-cover ken-burns" alt="طاجن" />
+          <img src={dish2} decoding="async" className="w-full h-full object-cover ken-burns" alt="طاجن" />
         </div>
       </div>
     </section>
