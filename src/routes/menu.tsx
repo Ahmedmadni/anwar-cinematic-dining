@@ -186,8 +186,9 @@ function MenuPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 inputMode="search"
+                aria-label="ابحث عن طبق"
                 placeholder="ابحث عن طبق..."
-                className="w-full bg-transparent outline-none border-0 h-10 pr-10 pl-9 text-sm placeholder:text-muted-foreground/70"
+                className="w-full bg-transparent border-0 h-10 pr-10 pl-9 text-sm placeholder:text-muted-foreground/70"
               />
             </div>
 
