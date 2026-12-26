@@ -85,9 +85,9 @@ function CartPage() {
                     <div className="text-xs text-muted-foreground">{r.dish!.price} ج.م</div>
                     <div className="mt-2 flex items-center gap-2 sm:hidden">
                       <div className="flex items-center gap-1 glass rounded-xl p-1 shrink-0">
-                        <button onClick={() => setQty(r.id, r.qty - 1)} className="h-7 w-7 rounded-lg flex items-center justify-center touch-manipulation" aria-label="نقص"><Minus className="h-3.5 w-3.5" /></button>
+                        <button onClick={() => setQty(r.id, r.qty - 1)} className="h-11 w-11 -m-2 rounded-lg flex items-center justify-center touch-manipulation" aria-label="نقص"><Minus className="h-3.5 w-3.5" /></button>
                         <span className="w-6 text-center text-sm font-bold">{r.qty}</span>
-                        <button onClick={() => setQty(r.id, r.qty + 1)} className="h-7 w-7 rounded-lg flex items-center justify-center touch-manipulation" aria-label="زيادة"><Plus className="h-3.5 w-3.5" /></button>
+                        <button onClick={() => setQty(r.id, r.qty + 1)} className="h-11 w-11 -m-2 rounded-lg flex items-center justify-center touch-manipulation" aria-label="زيادة"><Plus className="h-3.5 w-3.5" /></button>
                       </div>
                       <div className="font-bold text-gold text-sm ms-auto">{r.dish!.price * r.qty} ج.م</div>
                     </div>
