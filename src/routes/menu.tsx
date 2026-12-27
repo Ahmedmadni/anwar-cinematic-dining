@@ -176,7 +176,7 @@ function MenuPage() {
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="مسح البحث"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 h-7 w-7 grid place-items-center rounded-full hover:bg-[var(--gold)]/10 text-muted-foreground"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center rounded-full hover:bg-[var(--gold)]/10 text-muted-foreground"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -188,7 +188,7 @@ function MenuPage() {
                 inputMode="search"
                 aria-label="ابحث عن طبق"
                 placeholder="ابحث عن طبق..."
-                className="w-full bg-transparent border-0 h-10 pr-10 pl-9 text-sm placeholder:text-muted-foreground/70"
+                className="w-full bg-transparent border-0 h-10 pr-10 pl-11 text-sm placeholder:text-muted-foreground/70"
               />
             </div>
 
