@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Bot, Send, X, Sparkles } from "lucide-react";
 import { askAssistant } from "@/lib/ai-chat.functions";
 import { usePrefs } from "@/lib/preferences";
+import { ASSISTANT_MESSAGE_LIMIT, ASSISTANT_HISTORY_LIMIT } from "@/lib/assistant-request";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -36,7 +37,7 @@ export function Assistant() {
     setInput("");
     setLoading(true);
     try {
-      const { reply } = await ask({ data: { messages: next, lang } });
+      const { reply } = await ask({ data: { messages: next.slice(-ASSISTANT_HISTORY_LIMIT), lang } });
       setMessages((m) => [...m, { role: "assistant", content: reply }]);
     } catch {
       setMessages((m) => [...m, { role: "assistant", content: "..." }]);
@@ -110,6 +111,7 @@ export function Assistant() {
             <form onSubmit={send} className="border-t border-[var(--gold)]/20 p-3 flex gap-2">
               <input
                 value={input}
+                maxLength={ASSISTANT_MESSAGE_LIMIT}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("ai.placeholder")}
                 className="flex-1 bg-muted border border-[var(--gold)]/20 rounded-xl px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[var(--gold)]/60"

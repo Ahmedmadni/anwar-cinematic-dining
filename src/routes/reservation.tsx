@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Calendar, Users, Phone, User } from "lucide-react";
+import { reservationRequestLink, type ReservationRequest } from "@/lib/request-handoff";
 
 export const Route = createFileRoute("/reservation")({
   head: () => ({
@@ -17,10 +18,29 @@ export const Route = createFileRoute("/reservation")({
 });
 
 function ReservationPage() {
-  const [ref, setRef] = useState<string | null>(null);
-  function submit(e: React.FormEvent) {
+  const [request, setRequest] = useState<ReservationRequest | null>(null);
+  const [error, setError] = useState("");
+  const [preview, setPreview] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
+  function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setRef(`ANM-MAG-${Math.floor(Math.random() * 900000 + 100000)}`);
+    const data = new FormData(e.currentTarget);
+    const draft = {
+      name: String(data.get("name") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
+      dateTime: String(data.get("dateTime") || ""),
+      guests: Number(data.get("guests")),
+      branch: String(data.get("branch") || ""),
+      notes: String(data.get("notes") || "").trim(),
+    };
+    if (!draft.name || !draft.phone || !draft.branch || !Number.isInteger(draft.guests) || draft.guests < 1 || draft.guests > 20 || !Number.isFinite(Date.parse(draft.dateTime)) || Date.parse(draft.dateTime) <= Date.now()) {
+      setError("راجع بيانات الطلب واختر موعدًا مستقبليًا صحيحًا.");
+      return;
+    }
+    setError("");
+    setRequest(draft);
+    setPreview(true);
   }
 
   return (
@@ -29,35 +49,37 @@ function ReservationPage() {
         <div className="text-center mb-10">
           <div className="text-[11px] tracking-[0.4em] text-[var(--gold)] mb-3">حجز طاولة</div>
           <h1 className="font-poster text-4xl md:text-5xl">تجربة عشاء كاملة</h1>
-          <p className="text-muted-foreground mt-4">اختر التوقيت الذي يناسبك وسنجهز كل شيء.</p>
+          <p className="text-muted-foreground mt-4">اختر موعدك وأرسل طلب الحجز للمطعم؛ الحجز حسب التوافر وبعد تأكيد الفرع.</p>
         </div>
 
-        {ref ? (
+        {preview && request ? (
           <div className="glass-strong rounded-3xl p-10 text-center">
-            <div className="h-16 w-16 mx-auto rounded-full bg-gradient-gold flex items-center justify-center text-[oklch(0.1_0.012_40)] text-2xl font-bold shadow-gold mb-5">✓</div>
-            <h2 className="font-poster text-3xl mb-2">تم الحجز بنجاح</h2>
-            <p className="text-muted-foreground mb-6">سيتواصل معك الفرع لتأكيد التفاصيل.</p>
-            <div className="text-xs tracking-[0.3em] text-[var(--gold)]">رقم الحجز</div>
-            <div className="font-poster text-3xl text-gold mt-1">{ref}</div>
+            <h2 className="font-poster text-3xl mb-2">طلب الحجز جاهز للمراجعة</h2>
+            <p className="text-muted-foreground mb-6">لم يتم إرسال الطلب أو تأكيد الحجز بعد. عند المتابعة ستُفتح رسالة واتساب تحتوي على البيانات التي أدخلتها؛ أرسلها بنفسك وانتظر تأكيد المطعم.</p>
+            <p className="mb-6">{request.branch} — {request.dateTime.replace("T", " ")} — {request.guests} أشخاص</p>
+            <a href={reservationRequestLink(request)} target="_blank" rel="noopener noreferrer" className="block w-full py-4 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold shadow-gold">
+              متابعة طلب الحجز عبر واتساب
+            </a>
+            <button type="button" onClick={() => setPreview(false)} className="mt-4 underline">تعديل الطلب</button>
           </div>
         ) : (
-          <form onSubmit={submit} className="glass-strong rounded-3xl p-6 md:p-8 space-y-4">
+          <form method="post" onSubmit={submit} className="glass-strong rounded-3xl p-6 md:p-8 space-y-4">
             <Field icon={User} label="الاسم">
-              <input required type="text" className="form-input" placeholder="اسمك الكريم" />
+              <input required name="name" defaultValue={request?.name} maxLength={100} type="text" className="form-input" placeholder="اسمك الكريم" />
             </Field>
             <Field icon={Phone} label="رقم الهاتف">
-              <input required type="tel" className="form-input" placeholder="01x xxxx xxxx" />
+              <input required name="phone" defaultValue={request?.phone} maxLength={30} type="tel" className="form-input" placeholder="01x xxxx xxxx" />
             </Field>
             <div className="grid md:grid-cols-2 gap-4">
               <Field icon={Calendar} label="التاريخ والوقت">
-                <input required type="datetime-local" className="form-input" />
+                <input required name="dateTime" defaultValue={request?.dateTime} type="datetime-local" className="form-input" />
               </Field>
               <Field icon={Users} label="عدد الأشخاص">
-                <input required type="number" min={1} max={20} defaultValue={2} className="form-input" />
+                <input required name="guests" type="number" min={1} max={20} defaultValue={request?.guests ?? 2} className="form-input" />
               </Field>
             </div>
             <Field icon={User} label="الفرع المفضل">
-              <select required className="form-input">
+              <select required name="branch" defaultValue={request?.branch} className="form-input">
                 <option>الفرع الرئيسي — شارع الجمهورية</option>
                 <option>كورنيش النيل</option>
                 <option>السوق</option>
@@ -65,10 +87,11 @@ function ReservationPage() {
               </select>
             </Field>
             <Field icon={User} label="ملاحظات (اختياري)">
-              <textarea rows={3} className="form-input resize-none" placeholder="مكان تفضله، مناسبة خاصة..." />
+              <textarea name="notes" defaultValue={request?.notes} maxLength={500} rows={3} className="form-input resize-none" placeholder="مكان تفضله، مناسبة خاصة..." />
             </Field>
-            <button className="w-full py-4 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold shadow-gold hover:scale-[1.02] transition-transform">
-              تأكيد الحجز
+            {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+            <button type="submit" disabled={!ready} className="w-full py-4 disabled:opacity-60 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold shadow-gold hover:scale-[1.02] transition-transform">
+              مراجعة طلب الحجز
             </button>
           </form>
         )}
