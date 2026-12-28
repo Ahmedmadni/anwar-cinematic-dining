@@ -22,11 +22,12 @@ jobs:
       - run: bunx playwright install --with-deps chromium
       - name: Local mobile browser acceptance (no outbound requests)
         run: |
-          bun run preview --host 127.0.0.1 --port 8080 > /tmp/anwar-vite.log 2>&1 &
+          bun run dev --host 127.0.0.1 --port 8080 > /tmp/anwar-vite.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID" || true; tail -100 /tmp/anwar-vite.log' EXIT
-          for i in {1..60}; do
+          for i in {1..25}; do
             if curl --fail --silent http://127.0.0.1:8080/ > /dev/null; then break; fi
             sleep 2
           done
+          curl --fail --silent http://127.0.0.1:8080/ > /dev/null
           bunx playwright test tests/e2e/request-handoff.spec.ts --project=pixel-7 || { find test-results -name error-context.md -exec cat {} \; ; exit 1; }
