@@ -65,7 +65,7 @@ export function Nav() {
             <button
               onClick={toggleLang}
               className="hidden sm:flex h-11 w-11 rounded-xl glass items-center justify-center hover:border-[var(--gold)]/60 transition text-xs font-bold"
-              aria-label="Toggle language"
+              aria-label={lang === "ar" ? "التبديل إلى الإنجليزية" : "Switch to English"}
               title={lang === "ar" ? "English" : "العربية"}
             >
               <Languages className="h-4 w-4 text-[var(--gold)]" />
@@ -73,7 +73,7 @@ export function Nav() {
             <button
               onClick={toggleTheme}
               className="hidden sm:flex h-11 w-11 rounded-xl glass items-center justify-center hover:border-[var(--gold)]/60 transition"
-              aria-label="Toggle theme"
+              aria-label={lang === "ar" ? (theme === "dark" ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي") : (theme === "dark" ? "Switch to light mode" : "Switch to dark mode")}
             >
               {theme === "dark" ? <Sun className="h-4 w-4 text-[var(--gold)]" /> : <Moon className="h-4 w-4 text-[var(--gold)]" />}
             </button>
