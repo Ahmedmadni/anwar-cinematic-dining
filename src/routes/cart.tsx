@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart";
 import { findDish } from "@/lib/menu-data";
-import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft } from "lucide-react";
+import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
+import { orderRequestLink } from "@/lib/request-handoff";
 import { useState } from "react";
 
 export const Route = createFileRoute("/cart")({
@@ -19,9 +20,8 @@ export const Route = createFileRoute("/cart")({
 });
 
 function CartPage() {
-  const { items, setQty, remove, clear } = useCart();
+  const { items, setQty, remove } = useCart();
   const [type, setType] = useState<"delivery" | "pickup">("delivery");
-  const [done, setDone] = useState<string | null>(null);
 
   const rows = items
     .map((i) => ({ ...i, dish: findDish(i.id) }))
@@ -31,35 +31,12 @@ function CartPage() {
   const delivery = type === "delivery" && subtotal > 0 ? 25 : 0;
   const total = subtotal + delivery;
 
-  function submit() {
-    const ref = `ANM-${Math.floor(Math.random() * 900000 + 100000)}`;
-    setDone(ref);
-    clear();
-  }
-
-  if (done) {
-    return (
-      <main className="pt-32 pb-24 px-5 min-h-[80vh] flex items-center">
-        <div className="max-w-lg mx-auto text-center glass-strong rounded-3xl p-10">
-          <div className="h-16 w-16 mx-auto rounded-full bg-gradient-gold flex items-center justify-center text-[oklch(0.1_0.012_40)] text-2xl font-bold shadow-gold mb-5">✓</div>
-          <h1 className="font-poster text-4xl mb-3">تم استلام طلبك</h1>
-          <p className="text-muted-foreground mb-6">سيتواصل معك أحد ممثلي خدمة العملاء خلال دقائق.</p>
-          <div className="text-xs tracking-[0.3em] text-[var(--gold)]">رقم الطلب</div>
-          <div className="font-poster text-3xl text-gold mt-1">{done}</div>
-          <Link to="/menu" className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold">
-            <ArrowLeft className="h-4 w-4" /> العودة للمنيو
-          </Link>
-        </div>
-      </main>
-    );
-  }
-
   return (
     <main className="pt-28 pb-24 px-5 md:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
           <div className="text-[11px] tracking-[0.4em] text-[var(--gold)] mb-3">سلة الطلبات</div>
-          <h1 className="font-poster text-4xl md:text-5xl">طلبك جاهز للإرسال</h1>
+          <h1 className="font-poster text-4xl md:text-5xl">راجع طلبك قبل الإرسال</h1>
         </div>
 
         {rows.length === 0 ? (
@@ -126,23 +103,16 @@ function CartPage() {
                 <div className="border-t border-border my-2" />
                 <Row label="الإجمالي" value={`${total} ج.م`} bold />
               </div>
-              <button
-                onClick={submit}
-                className="w-full mt-6 py-3.5 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold shadow-gold hover:scale-[1.02] transition-transform"
-              >
-                تأكيد الطلب
-              </button>
+              <p className="mt-5 text-sm text-muted-foreground" role="note">
+                لم يُرسل الطلب بعد. المبلغ تقديري؛ يراجع المطعم التفاصيل والسعر والتوصيل معك عبر واتساب قبل تأكيد الطلب. ستظل السلة محفوظة حتى تعدّلها بنفسك.
+              </p>
               <a
-                href={`https://wa.me/201120016502?text=${encodeURIComponent(
-                  "طلب جديد من موقع أنوار المدينة:\n" +
-                    rows.map((r) => `- ${r.dish!.name} × ${r.qty}`).join("\n") +
-                    `\nالإجمالي: ${total} ج.م`,
-                )}`}
+                href={orderRequestLink(rows.map((r) => ({ name: r.dish!.name, qty: r.qty })), type, total)}
                 target="_blank"
-                rel="noreferrer"
-                className="block text-center w-full mt-3 py-3 rounded-xl glass text-sm hover:border-[var(--gold)] transition"
+                rel="noopener noreferrer"
+                className="block text-center w-full mt-6 py-3.5 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold shadow-gold hover:scale-[1.02] transition-transform"
               >
-                إرسال عبر واتساب
+                متابعة الطلب عبر واتساب
               </a>
             </aside>
           </div>
