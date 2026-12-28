@@ -23,12 +23,15 @@ test("cart keeps items and renders pending WhatsApp order only", async ({ page }
 
 test("reservation prepares editable pending request with no external navigation", async ({ page }) => {
   await page.goto("/reservation");
+  await expect(page.getByRole("button",{name:"مراجعة طلب الحجز"})).toBeEnabled();
   await page.getByLabel("الاسم", {exact:true}).fill("زائر اختبار");
   await page.getByLabel("رقم الهاتف").fill("0000000000");
   await page.getByLabel("التاريخ والوقت").fill("2099-12-30T18:00");
   await page.getByLabel("عدد الأشخاص").fill("3");
   await page.getByLabel("الفرع المفضل").selectOption({label:"السوق"});
   await page.getByLabel("ملاحظات (اختياري)").fill("ملاحظة اختبار");
+  await expect(page.getByLabel("التاريخ والوقت")).toHaveValue("2099-12-30T18:00");
+  await expect(page.getByLabel("الاسم", {exact:true})).toHaveValue("زائر اختبار");
   await page.getByRole("button",{name:"مراجعة طلب الحجز"}).click();
   await expect(page.getByText("طلب الحجز جاهز للمراجعة")).toBeVisible();
   await expect(page.getByText("تم الحجز بنجاح")).toHaveCount(0);

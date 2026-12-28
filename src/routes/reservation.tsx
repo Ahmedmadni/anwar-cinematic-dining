@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Calendar, Users, Phone, User } from "lucide-react";
 import { reservationRequestLink, type ReservationRequest } from "@/lib/request-handoff";
 
@@ -21,6 +21,8 @@ function ReservationPage() {
   const [request, setRequest] = useState<ReservationRequest | null>(null);
   const [error, setError] = useState("");
   const [preview, setPreview] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -61,7 +63,7 @@ function ReservationPage() {
             <button type="button" onClick={() => setPreview(false)} className="mt-4 underline">تعديل الطلب</button>
           </div>
         ) : (
-          <form onSubmit={submit} className="glass-strong rounded-3xl p-6 md:p-8 space-y-4">
+          <form method="post" onSubmit={submit} className="glass-strong rounded-3xl p-6 md:p-8 space-y-4">
             <Field icon={User} label="الاسم">
               <input required name="name" defaultValue={request?.name} maxLength={100} type="text" className="form-input" placeholder="اسمك الكريم" />
             </Field>
@@ -88,7 +90,7 @@ function ReservationPage() {
               <textarea name="notes" defaultValue={request?.notes} maxLength={500} rows={3} className="form-input resize-none" placeholder="مكان تفضله، مناسبة خاصة..." />
             </Field>
             {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-            <button className="w-full py-4 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold shadow-gold hover:scale-[1.02] transition-transform">
+            <button type="submit" disabled={!ready} className="w-full py-4 disabled:opacity-60 rounded-xl bg-gradient-gold text-[oklch(0.1_0.012_40)] font-bold shadow-gold hover:scale-[1.02] transition-transform">
               مراجعة طلب الحجز
             </button>
           </form>
