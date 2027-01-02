@@ -77,7 +77,7 @@ export function Assistant() {
               <button
                 onClick={() => setOpen(false)}
                 aria-label={lang === "ar" ? "إغلاق المساعد" : "Close assistant"}
-                className="h-8 w-8 rounded-lg glass flex items-center justify-center"
+                className="h-11 w-11 -m-1.5 shrink-0 rounded-lg glass flex items-center justify-center"
               >
                 <X className="h-4 w-4" />
               </button>
